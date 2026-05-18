@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethiopian Airlines — Fly Africa, Connect the World</title>
+  <meta name="description" content="Book flights, check in online, and explore destinations with Africa's largest airline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <ul class="utility-bar__links" aria-label="Quick actions">
+        <li><a href="check-in.html" aria-current="false">Online Check-In</a></li>
+        <li><a href="book.html#status">Flight Status</a></li>
+        <li><a href="manage-booking.html">Manage Booking</a></li>
+      </ul>
+      <div class="utility-bar__meta">
+        <label for="lang-home" class="sr-only">Language</label>
+        <select id="lang-home" class="lang-select" aria-label="Choose language">
+          <option>English</option>
+          <option>አማርኛ</option>
+          <option>Français</option>
+          <option>العربية</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo" aria-label="Ethiopian Airlines home">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 20h4l1-4h6l1 4h4L12 2zm0 7.5L14 14h-4l2-4.5z"/></svg>
+        </span>
+        Ethiopian Airlines
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-primary">
+          <li><a href="book.html" aria-current="false">Book</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="index.html#shebamiles">ShebaMiles</a></li>
+          <li><a href="contact.html">Help</a></li>
+        </ul>
+      </nav>
+      <a href="book.html" class="btn btn--primary" style="display:none" data-desktop-cta>Book a flight</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-mobile">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="nav-mobile" class="nav-mobile" data-nav-mobile aria-label="Mobile">
+      <ul>
+        <li><a href="book.html">Book a flight</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="check-in.html">Online Check-In</a></li>
+        <li><a href="manage-booking.html">Manage Booking</a></li>
+        <li><a href="contact.html">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img
+          src="https://images.unsplash.com/photo-1611348586804-61bf6c080437?auto=format&fit=crop&w=1920&q=80"
+          alt="Addis Ababa skyline at dusk with city lights"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Africa's largest airline</p>
+        <h1 id="hero-title">Where Africa meets the world</h1>
+        <p class="hero__lead">Search flights to 130+ destinations. Warm hospitality, clear booking, check-in in two taps.</p>
+
+        <div class="search-widget" role="search" aria-label="Flight search">
+          <div class="search-widget__tabs" role="tablist">
+            <button type="button" class="search-widget__tab is-active" role="tab" aria-selected="true">Round trip</button>
+            <button type="button" class="search-widget__tab" role="tab" aria-selected="false">One way</button>
+            <button type="button" class="search-widget__tab" role="tab" aria-selected="false">Multi-city</button>
+          </div>
+          <form class="search-form" action="book.html" method="get" data-validate>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="from">From</label>
+                <input id="from" name="from" type="text" value="Addis Ababa (ADD)" required autocomplete="off" list="airports">
+              </div>
+              <div class="field">
+                <label for="to">To</label>
+                <input id="to" name="to" type="text" placeholder="City or airport" required autocomplete="off" list="airports">
+                <p class="field__error" data-required="Please choose a destination airport."></p>
+              </div>
+            </div>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="depart">Depart</label>
+                <input id="depart" name="depart" type="date" required>
+                <p class="field__error" data-required="Please select your departure date."></p>
+              </div>
+              <div class="field">
+                <label for="return">Return</label>
+                <input id="return" name="return" type="date">
+                <p class="field__error"></p>
+              </div>
+            </div>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label>Adults</label>
+                <div class="counter" data-counter data-min="1" data-max="9">
+                  <button type="button" class="counter__btn" data-counter-minus aria-label="Fewer adults">−</button>
+                  <span class="counter__value" data-counter-value>1</span>
+                  <input type="hidden" name="adults" value="1">
+                  <button type="button" class="counter__btn" data-counter-plus aria-label="More adults">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Children</label>
+                <div class="counter" data-counter data-min="0" data-max="8">
+                  <button type="button" class="counter__btn" data-counter-minus aria-label="Fewer children">−</button>
+                  <span class="counter__value" data-counter-value>0</span>
+                  <input type="hidden" name="children" value="0">
+                  <button type="button" class="counter__btn" data-counter-plus aria-label="More children">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Search flights</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dest-heading">
+      <div class="section__inner">
+        <header class="section__header">
+          <p class="section__eyebrow">Popular destinations</p>
+          <h2 id="dest-heading" class="section__title">Discover Africa and beyond</h2>
+          <p class="section__lead">Direct routes from Addis Ababa to iconic cities, with fares updated daily.</p>
+        </header>
+        <div class="dest-grid">
+          <a href="book.html?to=Nairobi" class="dest-card">
+            <div class="dest-card__image">
+              <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Nairobi skyline with national park backdrop" width="800" height="600" loading="lazy">
+            </div>
+            <div class="dest-card__body">
+              <h3 class="dest-card__city">Nairobi</h3>
+              <p class="dest-card__route">ADD → NBO · 2h 10m</p>
+              <p class="dest-card__price">From <strong>$289</strong> return</p>
+              <span class="dest-card__cta">Book this route →</span>
+            </div>
+          </a>
+          <a href="book.html?to=Cape+Town" class="dest-card">
+            <div class="dest-card__image">
+              <img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=800&q=80" alt="Table Mountain and Cape Town harbour" width="800" height="600" loading="lazy">
+            </div>
+            <div class="dest-card__body">
+              <h3 class="dest-card__city">Cape Town</h3>
+              <p class="dest-card__route">ADD → CPT · 6h 45m</p>
+              <p class="dest-card__price">From <strong>$412</strong> return</p>
+              <span class="dest-card__cta">Book this route →</span>
+            </div>
+          </a>
+          <a href="book.html?to=Dubai" class="dest-card">
+            <div class="dest-card__image">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Dubai Marina towers at sunset" width="800" height="600" loading="lazy">
+            </div>
+            <div class="dest-card__body">
+              <h3 class="dest-card__city">Dubai</h3>
+              <p class="dest-card__route">ADD → DXB · 4h 05m</p>
+              <p class="dest-card__price">From <strong>$356</strong> return</p>
+              <span class="dest-card__cta">Book this route →</span>
+            </div>
+          </a>
+          <a href="book.html?to=London" class="dest-card">
+            <div class="dest-card__image">
+              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80" alt="Tower Bridge and Thames at golden hour" width="800" height="600" loading="lazy">
+            </div>
+            <div class="dest-card__body">
+              <h3 class="dest-card__city">London</h3>
+              <p class="dest-card__route">ADD → LHR · 7h 35m</p>
+              <p class="dest-card__price">From <strong>$598</strong> return</p>
+              <span class="dest-card__cta">Book this route →</span>
+            </div>
+          </a>
+        </div>
+        <p style="margin-top:var(--space-xl);text-align:center">
+          <a href="destinations.html" class="btn btn--secondary">View all destinations</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="background:var(--green-muted)" aria-labelledby="deals-heading">
+      <div class="section__inner">
+        <header class="section__header">
+          <p class="section__eyebrow">Current deals</p>
+          <h2 id="deals-heading" class="section__title">Fly more for less</h2>
+        </header>
+        <div class="deals-list">
+          <a href="book.html" class="deal-row">
+            <span class="deal-row__tag">Save 20%</span>
+            <div>
+              <p class="deal-row__title">East Africa Explorer</p>
+              <p class="deal-row__meta">Nairobi, Kigali, Dar es Salaam · Book by 30 Jun</p>
+            </div>
+            <span class="deal-row__price">from $249</span>
+          </a>
+          <a href="book.html" class="deal-row">
+            <span class="deal-row__tag">Business</span>
+            <div>
+              <p class="deal-row__title">Cloud Nine upgrade offer</p>
+              <p class="deal-row__meta">Selected long-haul routes · Limited seats</p>
+            </div>
+            <span class="deal-row__price">from $1,890</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shebamiles" aria-labelledby="miles-heading">
+      <div class="section__inner">
+        <div class="promo-band">
+          <div>
+            <h2 id="miles-heading">Sheba<span class="promo-band__accent">Miles</span></h2>
+            <p>Earn miles on every flight. Redeem for upgrades, lounge access, and partner rewards across the Star Alliance network.</p>
+          </div>
+          <a href="manage-booking.html" class="btn btn--gold">Sign in to your account</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section route-map-section" id="network-map" aria-labelledby="map-heading">
+      <div class="section__inner">
+        <header class="section__header">
+          <p class="section__eyebrow">Our network</p>
+          <h2 id="map-heading" class="section__title">Connected from Addis Ababa</h2>
+          <p class="section__lead">Bole International Airport is your gateway to Africa and beyond. Explore key routes on the map.</p>
+        </header>
+        <div class="route-map">
+          <div id="route-map" class="route-map__canvas" role="img" aria-label="Interactive map showing Ethiopian Airlines hub at Addis Ababa and routes to Nairobi, Cape Town, Dubai, and London"></div>
+          <ul class="route-map__legend" aria-label="Map destinations">
+            <li><span class="route-map__dot route-map__dot--hub"></span> Addis Ababa (ADD) · Hub</li>
+            <li><span class="route-map__dot"></span> Nairobi · Cape Town · Lagos</li>
+            <li><span class="route-map__dot route-map__dot--intl"></span> Dubai · London · Paris</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Book</h3>
+          <ul>
+            <li><a href="book.html">Book a flight</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="book.html">Group travel</a></li>
+            <li><a href="book.html">Cargo</a></li>
+            <li><a href="check-in.html">Online check-in</a></li>
+            <li><a href="manage-booking.html">Manage booking</a></li>
+            <li><a href="book.html#status">Flight status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Travel info</h3>
+          <ul>
+            <li><a href="contact.html">Baggage</a></li>
+            <li><a href="contact.html">Visa requirements</a></li>
+            <li><a href="contact.html">Special assistance</a></li>
+            <li><a href="contact.html">Travel advisories</a></li>
+            <li><a href="contact.html">Airport lounges</a></li>
+            <li><a href="contact.html">Onboard dining</a></li>
+            <li><a href="contact.html">Fleet</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>ShebaMiles</h3>
+          <ul>
+            <li><a href="index.html#shebamiles">Join now</a></li>
+            <li><a href="manage-booking.html">My account</a></li>
+            <li><a href="index.html#shebamiles">Earn miles</a></li>
+            <li><a href="index.html#shebamiles">Redeem miles</a></li>
+            <li><a href="index.html#shebamiles">Tiers &amp; benefits</a></li>
+            <li><a href="contact.html">Partner airlines</a></li>
+            <li><a href="contact.html">Miles calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="contact.html">About us</a></li>
+            <li><a href="contact.html">Careers</a></li>
+            <li><a href="contact.html">Press</a></li>
+            <li><a href="contact.html">Investor relations</a></li>
+            <li><a href="contact.html">Sustainability</a></li>
+            <li><a href="contact.html">Legal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-social" aria-label="Social media">
+          <a href="https://twitter.com" aria-label="X (Twitter)">𝕏</a>
+          <a href="https://facebook.com" aria-label="Facebook">f</a>
+          <a href="https://instagram.com" aria-label="Instagram">◎</a>
+          <a href="https://linkedin.com" aria-label="LinkedIn">in</a>
+        </div>
+        <div class="app-badges">
+          <a href="#" class="app-badge">App Store</a>
+          <a href="#" class="app-badge">Google Play</a>
+        </div>
+        <p>© 2026 Ethiopian Airlines. IATA ET · Star Alliance member. All fares subject to availability.</p>
+      </div>
+    </div>
+  </footer>
+
+  <datalist id="airports">
+    <option value="Addis Ababa (ADD)">
+    <option value="Nairobi (NBO)">
+    <option value="Cape Town (CPT)">
+    <option value="Dubai (DXB)">
+    <option value="London Heathrow (LHR)">
+    <option value="Paris Charles de Gaulle (CDG)">
+    <option value="New York JFK (JFK)">
+  </datalist>
+
+  <script src="js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/route-map.js"></script>
+  <style>@media (min-width:56rem){[data-desktop-cta]{display:inline-flex!important}}</style>
+</body>
+</html>

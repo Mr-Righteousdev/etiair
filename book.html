@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Flight — Ethiopian Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <ul class="utility-bar__links">
+        <li><a href="check-in.html">Online Check-In</a></li>
+        <li><a href="book.html#status" id="status">Flight Status</a></li>
+        <li><a href="manage-booking.html">Manage Booking</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L4 20h4l1-4h6l1 4h4L12 2zm0 7.5L14 14h-4l2-4.5z"/></svg></span>Ethiopian Airlines</a>
+      <nav aria-label="Main"><ul class="nav-primary">
+        <li><a href="book.html" aria-current="page">Book</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="index.html#shebamiles">ShebaMiles</a></li>
+        <li><a href="contact.html">Help</a></li>
+      </ul></nav>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-mobile"><span class="sr-only">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <nav id="nav-mobile" class="nav-mobile" data-nav-mobile><ul>
+      <li><a href="book.html">Book</a></li><li><a href="check-in.html">Check-In</a></li><li><a href="contact.html">Help</a></li>
+    </ul></nav>
+  </header>
+
+  <div data-booking>
+  <div class="booking-progress">
+    <div class="booking-progress__inner">
+      <p class="booking-progress__label" data-step-label>Step 1 of 4 — Search</p>
+      <ol class="booking-progress__steps" aria-label="Booking progress">
+        <li class="booking-progress__step is-current">1. Search</li>
+        <li class="booking-progress__step">2. Select Flight</li>
+        <li class="booking-progress__step">3. Passenger Details</li>
+        <li class="booking-progress__step">4. Payment</li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <!-- Step 1: Search -->
+    <section class="booking-step is-active" data-booking-step>
+      <div class="booking-panel">
+        <h2>Search flights</h2>
+        <form data-validate>
+          <div class="search-form">
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="b-from">From</label>
+                <input id="b-from" name="from" type="text" value="Addis Ababa (ADD)" required>
+                <p class="field__error" data-required="Please enter your departure city."></p>
+              </div>
+              <div class="field">
+                <label for="b-to">To</label>
+                <input id="b-to" name="to" type="text" placeholder="Destination" required>
+                <p class="field__error" data-required="Please enter your destination."></p>
+              </div>
+            </div>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="b-depart">Depart</label>
+                <input id="b-depart" name="depart" type="date" required>
+                <p class="field__error" data-required="Please select a departure date."></p>
+              </div>
+              <div class="field">
+                <label for="b-return">Return</label>
+                <input id="b-return" name="return" type="date">
+              </div>
+            </div>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label>Adults</label>
+                <div class="counter" data-counter data-min="1" data-max="9">
+                  <button type="button" class="counter__btn" data-counter-minus aria-label="Fewer adults">−</button>
+                  <span class="counter__value" data-counter-value>1</span>
+                  <input type="hidden" name="adults" value="1">
+                  <button type="button" class="counter__btn" data-counter-plus aria-label="More adults">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Children</label>
+                <div class="counter" data-counter data-min="0" data-max="8">
+                  <button type="button" class="counter__btn" data-counter-minus aria-label="Fewer children">−</button>
+                  <span class="counter__value" data-counter-value>0</span>
+                  <input type="hidden" name="children" value="0">
+                  <button type="button" class="counter__btn" data-counter-plus aria-label="More children">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="form-actions">
+          <button type="button" class="btn btn--primary" data-next-step>Find flights</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Select flight -->
+    <section class="booking-step" data-booking-step>
+      <div class="booking-panel">
+        <h2>Select your flight</h2>
+        <p style="color:var(--text-muted);margin:0 0 var(--space-lg)">Addis Ababa → Nairobi · Fri 12 Jun</p>
+        <label class="flight-option">
+          <input type="radio" name="flight" value="et308" checked>
+          <div class="flight-option__times">08:15 → 10:25</div>
+          <p class="flight-option__meta">ET 308 · Boeing 737 MAX · Non-stop</p>
+          <p class="flight-option__price">$289</p>
+        </label>
+        <label class="flight-option">
+          <input type="radio" name="flight" value="et312">
+          <div class="flight-option__times">14:40 → 16:55</div>
+          <p class="flight-option__meta">ET 312 · Airbus A350 · Non-stop</p>
+          <p class="flight-option__price">$312</p>
+        </label>
+        <label class="flight-option">
+          <input type="radio" name="flight" value="et320">
+          <div class="flight-option__times">19:05 → 21:20</div>
+          <p class="flight-option__meta">ET 320 · Boeing 787 · Non-stop</p>
+          <p class="flight-option__price">$335</p>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary" data-prev-step>Back</button>
+          <button type="button" class="btn btn--primary" data-next-step>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Passenger details -->
+    <section class="booking-step" data-booking-step>
+      <div class="booking-panel">
+        <h2>Passenger details</h2>
+        <form data-validate>
+          <div class="search-form">
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="p-first">First name</label>
+                <input id="p-first" name="first" type="text" required autocomplete="given-name">
+                <p class="field__error" data-required="Please enter the passenger's first name as shown on their passport."></p>
+              </div>
+              <div class="field">
+                <label for="p-last">Last name</label>
+                <input id="p-last" name="last" type="text" required autocomplete="family-name">
+                <p class="field__error" data-required="Please enter the passenger's last name as shown on their passport."></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-email">Email</label>
+              <input id="p-email" name="email" type="email" required autocomplete="email">
+              <p class="field__error" data-required="We need your email to send the booking confirmation."></p>
+            </div>
+            <div class="field">
+              <label for="p-phone">Mobile number</label>
+              <input id="p-phone" name="phone" type="tel" required pattern="^\+?[0-9\s\-]{8,20}$" autocomplete="tel">
+              <p class="field__error" data-required="Please enter a mobile number including country code." data-pattern="Use digits only, with an optional + at the start (e.g. +251 911 234567)."></p>
+            </div>
+            <div class="field">
+              <label for="p-dob">Date of birth</label>
+              <input id="p-dob" name="dob" type="date" required data-past-ok="true">
+              <p class="field__error" data-required="Please enter the passenger's date of birth."></p>
+            </div>
+          </div>
+        </form>
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary" data-prev-step>Back</button>
+          <button type="button" class="btn btn--primary" data-next-step>Continue to payment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Payment -->
+    <section class="booking-step" data-booking-step>
+      <div class="booking-panel">
+        <h2>Payment</h2>
+        <p style="margin:0 0 var(--space-lg);color:var(--text-muted)">Total due: <strong style="color:var(--green-deep);font-size:1.25rem">$289.00 USD</strong></p>
+        <form data-validate>
+          <div class="search-form">
+            <div class="field">
+              <label for="card-name">Name on card</label>
+              <input id="card-name" name="cardname" type="text" required autocomplete="cc-name">
+              <p class="field__error" data-required="Please enter the name exactly as it appears on your card."></p>
+            </div>
+            <div class="field">
+              <label for="card-num">Card number</label>
+              <input id="card-num" name="card" type="text" inputmode="numeric" required pattern="^[0-9\s]{13,19}$" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+              <p class="field__error" data-required="Please enter your 16-digit card number." data-pattern="Card number should be 13–19 digits."></p>
+            </div>
+            <div class="search-form__row search-form__row--2">
+              <div class="field">
+                <label for="card-exp">Expiry</label>
+                <input id="card-exp" name="exp" type="text" required pattern="^(0[1-9]|1[0-2])\/[0-9]{2}$" placeholder="MM/YY" autocomplete="cc-exp">
+                <p class="field__error" data-required="Please enter expiry as MM/YY." data-pattern="Use the format MM/YY (e.g. 09/28)."></p>
+              </div>
+              <div class="field">
+                <label for="card-cvc">Security code</label>
+                <input id="card-cvc" name="cvc" type="text" inputmode="numeric" required pattern="^[0-9]{3,4}$" autocomplete="cc-csc">
+                <p class="field__error" data-required="Please enter the 3- or 4-digit code on your card."></p>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary" data-prev-step>Back</button>
+          <button type="button" class="btn btn--primary" id="pay-btn">Complete booking</button>
+        </div>
+      </div>
+      <div id="booking-success" class="booking-panel hidden" role="status">
+        <h2>Booking confirmed</h2>
+        <p>Reference <strong>ET-H7K2M9</strong>. A confirmation email is on its way to you.</p>
+        <a href="check-in.html" class="btn btn--primary">Check in when ready</a>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner"><div class="footer-bottom"><p>© 2026 Ethiopian Airlines</p></div></div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById("pay-btn")?.addEventListener("click", function () {
+      const form = this.closest(".booking-step")?.querySelector("[data-validate]");
+      if (!form) return;
+      let ok = true;
+      form.querySelectorAll(".field").forEach(function (f) {
+        const input = f.querySelector("input");
+        if (input && input.required && !input.value.trim()) {
+          f.classList.add("is-error");
+          ok = false;
+        } else if (input?.pattern && input.value && !new RegExp(input.pattern).test(input.value)) {
+          f.classList.add("is-error");
+          ok = false;
+        } else {
+          f.classList.remove("is-error");
+        }
+      });
+      if (ok) {
+        this.closest(".booking-panel").classList.add("hidden");
+        document.getElementById("booking-success").classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

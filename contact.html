@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Help — Ethiopian Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <ul class="utility-bar__links">
+        <li><a href="check-in.html">Online Check-In</a></li>
+        <li><a href="book.html#status">Flight Status</a></li>
+        <li><a href="manage-booking.html">Manage Booking</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L4 20h4l1-4h6l1 4h4L12 2zm0 7.5L14 14h-4l2-4.5z"/></svg></span>Ethiopian Airlines</a>
+      <nav aria-label="Main"><ul class="nav-primary">
+        <li><a href="book.html">Book</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="contact.html" aria-current="page">Help</a></li>
+      </ul></nav>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-mobile"><span class="sr-only">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <nav id="nav-mobile" class="nav-mobile" data-nav-mobile><ul>
+      <li><a href="contact.html">Help</a></li><li><a href="book.html">Book</a></li>
+    </ul></nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero__inner">
+      <h1>Contact &amp; help</h1>
+      <p>Answers to common questions, regional phone lines, and live chat when you need a person.</p>
+    </div>
+  </div>
+
+  <main class="page-main page-main--wide">
+    <div class="contact-grid">
+      <div>
+        <h2 class="section__title" style="font-size:1.375rem">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>When does online check-in open?</summary>
+            <p class="faq-item__answer">Check-in opens 48 hours before departure and closes 2 hours before international flights (1 hour for domestic).</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is my baggage allowance?</summary>
+            <p class="faq-item__answer">Economy passengers on most routes receive 2 × 23 kg checked bags. ShebaMiles Gold and above receive an extra 10 kg. See your ticket for route-specific limits.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change my flight after booking?</summary>
+            <p class="faq-item__answer">Yes. Use Manage Booking with your reference and last name. Change fees may apply depending on fare type.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I earn ShebaMiles?</summary>
+            <p class="faq-item__answer">Join free on our website, add your membership number when booking, and fly Ethiopian or Star Alliance partners to earn miles.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a visa for my destination?</summary>
+            <p class="faq-item__answer">Requirements vary by nationality and destination. Check with your embassy; we provide general guidance in our Travel Info section.</p>
+          </details>
+        </div>
+
+        <h2 class="section__title" style="font-size:1.375rem;margin-top:var(--space-2xl)">Regional phone numbers</h2>
+        <ul class="phone-list">
+          <li><span>Ethiopia (24/7)</span><strong>+251 11 665 2222</strong></li>
+          <li><span>United Kingdom</span><strong>+44 20 8987 7000</strong></li>
+          <li><span>United States</span><strong>+1 800 445 2733</strong></li>
+          <li><span>UAE</span><strong>+971 4 316 9310</strong></li>
+          <li><span>Kenya</span><strong>+254 20 389 0100</strong></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="chat-cta">
+          <h2 class="section__title" style="font-size:1.25rem;margin:0 0 var(--space-sm)">Live chat</h2>
+          <p>Average wait under 2 minutes. Agents available in English, Amharic, and French.</p>
+          <button type="button" class="btn btn--primary btn--block" id="chat-open">Start live chat</button>
+        </div>
+
+        <div class="booking-panel" style="margin-top:var(--space-xl)">
+          <h2>Send us a message</h2>
+          <form data-validate id="contact-form">
+            <div class="search-form">
+              <div class="field">
+                <label for="c-name">Your name</label>
+                <input id="c-name" name="name" type="text" required>
+                <p class="field__error" data-required="Please tell us your name so we can respond."></p>
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" required>
+                <p class="field__error" data-required="Please enter a valid email address."></p>
+              </div>
+              <div class="field">
+                <label for="c-topic">Topic</label>
+                <select id="c-topic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option>Booking &amp; payment</option>
+                  <option>Check-in &amp; boarding</option>
+                  <option>Baggage</option>
+                  <option>ShebaMiles</option>
+                  <option>Other</option>
+                </select>
+                <p class="field__error" data-required="Please select a topic so we can route your message."></p>
+              </div>
+              <div class="field">
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" name="message" rows="4" required></textarea>
+                <p class="field__error" data-required="Please describe how we can help."></p>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Send message</button>
+          </form>
+          <p id="contact-sent" class="hidden" role="status" style="margin-top:var(--space-md);color:var(--success);font-weight:600">Message sent. We will reply within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner"><div class="footer-bottom"><p>© 2026 Ethiopian Airlines</p></div></div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById("chat-open")?.addEventListener("click", function () {
+      alert("Live chat would open here in production.");
+    });
+    document.getElementById("contact-form")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let ok = true;
+      this.querySelectorAll(".field").forEach(function (f) {
+        const input = f.querySelector("input, select, textarea");
+        if (input?.required && !input.value.trim()) {
+          f.classList.add("is-error");
+          ok = false;
+        }
+      });
+      if (ok) {
+        this.reset();
+        document.getElementById("contact-sent").classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
